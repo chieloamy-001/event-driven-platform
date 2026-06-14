@@ -22,12 +22,25 @@ This repository follows a GitOps-centric layout, separating infrastructure-as-co
 *Note: This project is currently in the build phase.*
 
 ### Prerequisites
-- [Kind](https://kind.sigs.k8s.io/) or [Minikube](https://minikube.sigs.k8s.io/)
+- [Kind](https://kind.sigs.k8s.io/) (highly recommended for this project)
 - [kubectl](https://kubernetes.io/docs/tasks/tools/)
 - [Argo CD CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
 
+### Quick Start (Bootstrap)
+
+To spin up the local cluster and initialize the GitOps engine, run:
+
+```bash
+./scripts/bootstrap-cluster.sh
+```
+
+This will:
+1. Create a 3-node **Kind** cluster with port mappings for HTTP/HTTPS.
+2. Install **Argo CD** into the `argocd` namespace.
+3. Apply the **Root App of Apps** manifest (`clusters/management/root-app.yaml`), which connects this GitHub repository to your cluster.
+
 ## 🧠 Roadmap
-- [ ] **Milestone 1:** Foundation (Core Infra & Argo CD Bootstrap)
+- [x] **Milestone 1:** Foundation (Core Infra & Argo CD Bootstrap)
 - [ ] **Milestone 2:** Stateful Backbone (Kafka, Postgres, Redis)
 - [ ] **Milestone 3:** Workload (Saleor Deployment)
 - [ ] **Milestone 4:** Service Mesh (Istio & mTLS)
